@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Spending AI - Real Demo</title>
+<style>
+body{font-family:Arial;background:#f5f7fa;padding:15px}
+.app{max-width:700px;margin:auto;background:white;padding:20px;border-radius:20px}
+input,button,select{width:100%;padding:12px;margin:6px 0;border-radius:10px}
+button{background:#111;color:white;border:0}
+.card{background:#eee;padding:15px;border-radius:12px;margin:12px 0}
+.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd}
+.bad{color:red}.good{color:green}
+</style>
+</head>
+<body>
+<div class="app">
+
+<h1>Smart Spending AI</h1>
+
+<input id="name" placeholder="Your name">
+<button onclick="createUser()">Create Profile</button>
+
+<div id="profile"></div>
+
+<h2>Add Transaction</h2>
+<select id="type">
+<option value="expense">Expense</option>
+<option value="income">Income</option>
+</select>
+
+<input id="title" placeholder="Description">
+<input id="money" type="number" placeholder="Amount">
+
+<select id="category">
+<option>Food</option>
+<option>Transport</option>
+<option>Shopping</option>
+<option>Bills</option>
+<option>Salary</option>
+<option>Other</option>
+</select>
+
+<button onclick="addTransaction()">Save</button>
+
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Income: ₦<span id="income">0</span></p>
+<p>Total Spending: ₦<span id="spent">0</span></p>
+<p>Balance: ₦<span id="balance">0</span></p>
+<p>Money Score: <b id="score"></b>/100</p>
+</div>
+
+<div class="card">
+<h2>AI Coach</h2>
+<p id="ai"></p>
+</div>
+
+<h2>Transactions</h2>
+<div id="list"></div>
+
+<button onclick="resetApp()">Delete All Data</button>
+
+</div>
+
+<script>
+
+let transactions=JSON.parse(localStorage.transactions||"[]");
+let user=localStorage.user||"";
+
+function createUser(){
+user=document.getElementById("name").value;
+localStorage.user=user;
+render();
+}
+
+function addTransaction(){
+
+let item={
+type:type.value,
+title:title.value,
+amount:Number(money.value),
+category:category.value,
+date:new Date().toLocaleDateString()
+};
+
+transactions.push(item);
+localStorage.transactions=JSON.stringify(transactions);
+render();
+
+}
+
+function render(){
+
+profile.innerHTML=user ? "👋 Welcome "+user : "";
+
+let incomeTotal=0;
+let expenseTotal=0;
+
+list.innerHTML="";
+
+transactions.forEach(t=>{
+
+if(t.type==="income")
+incomeTotal+=t.amount;
+else
+expenseTotal+=t.amount;
+
+list.innerHTML+=`
+<div class="item">
+<span>${t.title}<br>${t.category}<br>${t.date}</span>
+<b>${t.type==="income"?"+":"-"} ₦${t.amount}</b>
+</div>`;
+
+});
+
+income.innerHTML=incomeTotal;
+spent.innerHTML=expenseTotal;
+balance.innerHTML=incomeTotal-expenseTotal;
+
+let score=100;
+
+if(expenseTotal>incomeTotal) score-=50;
+else if(expenseTotal>incomeTotal*.7) score-=25;
+
+score=Math.max(score,0);
+
+document.getElementById("score").innerHTML=score;
+
+if(score>80)
+ai.innerHTML="Excellent! Your money habits are strong. Keep saving.";
+else if(score>50)
+ai.innerHTML="Good progress. Try reducing unnecessary spending.";
+else
+ai.innerHTML="Your spending is high. Create a budget and save first.";
+
+}
+
+function resetApp(){
+localStorage.clear();
+transactions=[];
+user="";
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
