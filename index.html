@@ -1,150 +1,436 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Spending AI - Real Demo</title>
+<title>Smart Spending AI - Dashboard</title>
 <style>
-body{font-family:Arial;background:#f5f7fa;padding:15px}
-.app{max-width:700px;margin:auto;background:white;padding:20px;border-radius:20px}
-input,button,select{width:100%;padding:12px;margin:6px 0;border-radius:10px}
-button{background:#111;color:white;border:0}
-.card{background:#eee;padding:15px;border-radius:12px;margin:12px 0}
-.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd}
-.bad{color:red}.good{color:green}
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --primary: #1e293b;
+  --primary-hover: #0f172a;
+  --accent-income: #10b981;
+  --accent-expense: #ef4444;
+  --accent-ai: #6366f1;
+  --border-color: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  padding: 20px 10px;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 680px;
+  margin: 20px auto;
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05), 0 20px 25px -5px rgba(0,0,0,0.02);
+}
+
+header {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 12px 0;
+}
+
+.welcome-msg {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Form Layout Elements */
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 14px;
+  background: #fdfdfd;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--text-muted);
+  background: #fff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+/* Dashboard Cards Layout */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.metric-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.metric-card.full-width {
+  grid-column: span 2;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.metric-val {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.income-text { color: var(--accent-income); }
+.expense-text { color: var(--accent-expense); }
+
+/* AI Coach Container */
+.ai-coach-card {
+  background: linear-gradient(135deg, #f5f3ff 0%, #edd8ff 100%);
+  border: 1px solid #ddd6fe;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 20px 0;
+  position: relative;
+}
+
+.ai-coach-card h2 {
+  margin: 0 0 6px 0;
+  color: #4338ca;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#ai {
+  font-size: 15px;
+  font-weight: 500;
+  color: #312e81;
+}
+
+/* Transaction Ledger Styling */
+.tx-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tx-item:last-child {
+  border-bottom: none;
+}
+
+.tx-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tx-subtext {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tx-amount {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  font-weight: 500;
+}
+
+.btn-danger:hover {
+  background: #fef2f2;
+  color: var(--accent-expense);
+  border-color: #fca5a5;
+}
+
+@media(max-width: 480px) {
+  .metrics-grid, .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .metric-card.full-width {
+    grid-column: span 1;
+  }
+}
 </style>
 </head>
 <body>
+
 <div class="app">
 
-<h1>Smart Spending AI</h1>
+  <header>
+    <h1>Smart Spending AI</h1>
+    <div id="profile" class="welcome-msg"></div>
+  </header>
 
-<input id="name" placeholder="Your name">
-<button onclick="createUser()">Create Profile</button>
+  <!-- Profile Setup Step -->
+  <div id="profile-setup" class="input-group">
+    <input id="name" placeholder="Enter your name to start">
+    <button onclick="createUser()">Create Profile</button>
+  </div>
 
-<div id="profile"></div>
+  <!-- AI Coach Insights Area -->
+  <div class="ai-coach-card">
+    <h2>AI Coach Insights</h2>
+    <p id="ai">Welcome! Create your profile or add transactions to see smart budget analysis here.</p>
+  </div>
 
-<h2>Add Transaction</h2>
-<select id="type">
-<option value="expense">Expense</option>
-<option value="income">Income</option>
-</select>
+  <!-- Dashboard Overview Layout -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Total Income</div>
+      <div class="metric-val income-text">₦<span id="income">0</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Total Spending</div>
+      <div class="metric-val expense-text">₦<span id="spent">0</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Net Balance</div>
+      <div class="metric-val">₦<span id="balance">0</span></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Financial Health Score</div>
+      <div class="metric-val"><span id="score">0</span><span style="font-size:14px; color:var(--text-muted);">/100</span></div>
+    </div>
+  </div>
 
-<input id="title" placeholder="Description">
-<input id="money" type="number" placeholder="Amount">
+  <!-- Transaction Flow Controls -->
+  <h2>Add New Transaction</h2>
+  <div class="form-grid">
+    <input id="title" placeholder="Transaction Description">
+    <input id="money" type="number" placeholder="Amount (₦)">
+  </div>
+  <div class="form-grid">
+    <select id="type">
+      <option value="expense">Expense</option>
+      <option value="income">Income</option>
+    </select>
+    <select id="category">
+      <option>Food</option>
+      <option>Transport</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+      <option>Salary</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <button style="width:100%; margin-bottom: 24px;" onclick="addTransaction()">Log Transaction</button>
 
-<select id="category">
-<option>Food</option>
-<option>Transport</option>
-<option>Shopping</option>
-<option>Bills</option>
-<option>Salary</option>
-<option>Other</option>
-</select>
+  <!-- Historical Ledger View -->
+  <h2>Transaction Ledger</h2>
+  <div id="list" class="tx-list"></div>
 
-<button onclick="addTransaction()">Save</button>
-
-<div class="card">
-<h2>Dashboard</h2>
-<p>Total Income: ₦<span id="income">0</span></p>
-<p>Total Spending: ₦<span id="spent">0</span></p>
-<p>Balance: ₦<span id="balance">0</span></p>
-<p>Money Score: <b id="score"></b>/100</p>
-</div>
-
-<div class="card">
-<h2>AI Coach</h2>
-<p id="ai"></p>
-</div>
-
-<h2>Transactions</h2>
-<div id="list"></div>
-
-<button onclick="resetApp()">Delete All Data</button>
+  <!-- App State Destruction Trigger -->
+  <button class="btn-danger" style="width:100%;" onclick="resetApp()">Clear Application Data</button>
 
 </div>
 
 <script>
+let transactions = JSON.parse(localStorage.transactions || "[]");
+let user = localStorage.user || "";
 
-let transactions=JSON.parse(localStorage.transactions||"[]");
-let user=localStorage.user||"";
-
-function createUser(){
-user=document.getElementById("name").value;
-localStorage.user=user;
-render();
+function createUser() {
+  const inputVal = document.getElementById("name").value.trim();
+  if (inputVal) {
+    user = inputVal;
+    localStorage.user = user;
+    render();
+  }
 }
 
-function addTransaction(){
+function addTransaction() {
+  const titleEl = document.getElementById("title");
+  const moneyEl = document.getElementById("money");
+  const typeEl = document.getElementById("type");
+  const categoryEl = document.getElementById("category");
 
-let item={
-type:type.value,
-title:title.value,
-amount:Number(money.value),
-category:category.value,
-date:new Date().toLocaleDateString()
-};
+  if (!titleEl.value || !moneyEl.value) {
+    alert("Please fill out description and amount fields.");
+    return;
+  }
 
-transactions.push(item);
-localStorage.transactions=JSON.stringify(transactions);
-render();
+  let item = {
+    type: typeEl.value,
+    title: titleEl.value,
+    amount: Number(moneyEl.value),
+    category: categoryEl.value,
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  };
 
+  transactions.push(item);
+  localStorage.transactions = JSON.stringify(transactions);
+  
+  // Clear layout inputs comfortably
+  titleEl.value = "";
+  moneyEl.value = "";
+  render();
 }
 
-function render(){
+function render() {
+  const profileDiv = document.getElementById("profile");
+  const setupDiv = document.getElementById("profile-setup");
+  
+  if(user) {
+    profileDiv.innerHTML = "👋 Welcome back, <strong>" + user + "</strong>";
+    setupDiv.style.display = "none";
+  } else {
+    profileDiv.innerHTML = "Get started by creating your local user account profile.";
+    setupDiv.style.display = "flex";
+  }
 
-profile.innerHTML=user ? "👋 Welcome "+user : "";
+  let incomeTotal = 0;
+  let expenseTotal = 0;
+  const listEl = document.getElementById("list");
+  listEl.innerHTML = "";
 
-let incomeTotal=0;
-let expenseTotal=0;
+  if(transactions.length === 0) {
+    listEl.innerHTML = `<div class="tx-item" style="color:var(--text-muted); justify-content:center; font-size:14px;">No transactions logged yet.</div>`;
+  }
 
-list.innerHTML="";
+  transactions.forEach(t => {
+    if (t.type === "income") {
+      incomeTotal += t.amount;
+    } else {
+      expenseTotal += t.amount;
+    }
 
-transactions.forEach(t=>{
+    const colorClass = t.type === "income" ? "income-text" : "expense-text";
+    const prefix = t.type === "income" ? "+" : "-";
 
-if(t.type==="income")
-incomeTotal+=t.amount;
-else
-expenseTotal+=t.amount;
+    listEl.innerHTML += `
+      <div class="tx-item">
+        <div class="tx-meta">
+          <span class="tx-title">${t.title}</span>
+          <span class="tx-subtext">${t.category} • ${t.date}</span>
+        </div>
+        <span class="tx-amount ${colorClass}">${prefix} ₦${t.amount.toLocaleString()}</span>
+      </div>`;
+  });
 
-list.innerHTML+=`
-<div class="item">
-<span>${t.title}<br>${t.category}<br>${t.date}</span>
-<b>${t.type==="income"?"+":"-"} ₦${t.amount}</b>
-</div>`;
+  document.getElementById("income").innerHTML = incomeTotal.toLocaleString();
+  document.getElementById("spent").innerHTML = expenseTotal.toLocaleString();
+  
+  const balance = incomeTotal - expenseTotal;
+  const balanceEl = document.getElementById("balance");
+  balanceEl.innerHTML = balance.toLocaleString();
+  if (balance < 0) {
+    balanceEl.style.color = "var(--accent-expense)";
+  } else {
+    balanceEl.style.color = "var(--text-main)";
+  }
 
-});
+  let score = 100;
+  if (expenseTotal > incomeTotal) score -= 50;
+  else if (expenseTotal > incomeTotal * 0.7) score -= 25;
+  score = Math.max(score, 0);
 
-income.innerHTML=incomeTotal;
-spent.innerHTML=expenseTotal;
-balance.innerHTML=incomeTotal-expenseTotal;
+  document.getElementById("score").innerHTML = score;
 
-let score=100;
-
-if(expenseTotal>incomeTotal) score-=50;
-else if(expenseTotal>incomeTotal*.7) score-=25;
-
-score=Math.max(score,0);
-
-document.getElementById("score").innerHTML=score;
-
-if(score>80)
-ai.innerHTML="Excellent! Your money habits are strong. Keep saving.";
-else if(score>50)
-ai.innerHTML="Good progress. Try reducing unnecessary spending.";
-else
-ai.innerHTML="Your spending is high. Create a budget and save first.";
-
+  const aiEl = document.getElementById("ai");
+  if (!user && transactions.length === 0) {
+     aiEl.innerHTML = "Welcome! Create your profile or add transactions to see smart budget analysis here.";
+  } else if (score > 80) {
+    aiEl.innerHTML = "💡 <strong>Excellent!</strong> Your money habits are strong. You are living well below your means. Keep saving.";
+  } else if (score > 50) {
+    aiEl.innerHTML = "💡 <strong>Good progress.</strong> You're doing okay, but you're burning through over 70% of your incoming capital. Try reducing non-essential shopping.";
+  } else {
+    aiEl.innerHTML = "⚠️ <strong>High Alert.</strong> Your net spending exceeds or matches your absolute capacity. Prioritize freezing unnecessary line items immediately.";
+  }
 }
 
-function resetApp(){
-localStorage.clear();
-transactions=[];
-user="";
-render();
+function resetApp() {
+  if(confirm("Are you sure you want to delete all local user details and transactions?")) {
+    localStorage.clear();
+    transactions = [];
+    user = "";
+    render();
+  }
 }
 
 render();
-
 </script>
 
 </body>
