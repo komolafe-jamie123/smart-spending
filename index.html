@@ -6,21 +6,32 @@
 <title>Smart Spending AI — Premium Personal Finance Dashboard</title>
 <style>
 :root {
-  --bg-main: #f1f5f9;
+  --bg-main: #f0f4f8;
   --bg-card: #ffffff;
   --text-main: #0f172a;
   --text-muted: #64748b;
+  
+  /* High-Saturation Core Brand Palette */
   --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --accent-income: #10b981;
+  --primary-hover: #3730a3;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  
+  --accent-income: #059669;
+  --accent-income-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
   --accent-income-bg: #ecfdf5;
-  --accent-expense: #ef4444;
+  
+  --accent-expense: #dc2626;
+  --accent-expense-gradient: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
   --accent-expense-bg: #fef2f2;
-  --border-color: #e2e8f0;
-  --radius-lg: 20px;
-  --radius-md: 12px;
-  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  
+  --accent-balance-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --accent-ai-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  
+  --border-color: #cbd5e1;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
 }
 
 * {
@@ -31,20 +42,22 @@
 }
 
 body {
-  background: var(--bg-main);
+  background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg-main) 60%);
   color: var(--text-main);
   padding: 40px 16px;
   line-height: 1.5;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
 .app {
-  max-width: 640px;
+  max-width: 660px;
   margin: 0 auto;
   background: var(--bg-card);
-  padding: 32px;
+  padding: 36px;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
 
 header {
@@ -55,19 +68,21 @@ header {
 }
 
 h1 {
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 28px;
+  font-weight: 900;
   letter-spacing: -0.75px;
-  color: #1e293b;
+  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 h2 {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  margin: 32px 0 16px 0;
+  letter-spacing: 1px;
+  color: #475569;
+  margin: 36px 0 16px 0;
 }
 
 .welcome-msg {
@@ -75,15 +90,15 @@ h2 {
   color: var(--text-muted);
 }
 
-/* Forms & Inputs */
+/* Forms & Rich Inputs */
 .input-group {
   display: flex;
   gap: 12px;
   margin-bottom: 24px;
-  background: #f8fafc;
-  padding: 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 20px;
   border-radius: var(--radius-md);
-  border: 1px dashed var(--border-color);
+  border: 1px solid var(--border-color);
 }
 
 input, select {
@@ -95,13 +110,13 @@ input, select {
   background: #ffffff;
   color: var(--text-main);
   transition: all 0.2s ease;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.02);
+  box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.02);
 }
 
 input:focus, select:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
 }
 
 .form-grid {
@@ -112,30 +127,24 @@ input:focus, select:focus {
 }
 
 button {
-  background: var(--primary);
+  background: var(--primary-gradient);
   color: white;
   border: 0;
   padding: 14px 20px;
   border-radius: var(--radius-md);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 
 button:hover {
-  background: var(--primary-hover);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
 }
 
-button:active {
-  transform: translateY(0);
-}
-
-/* Metrics Cards Dashboard */
+/* High-Impact Vibrant Dashboard Summary Cards */
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -144,76 +153,79 @@ button:active {
 }
 
 .metric-card {
-  background: #f8fafc;
-  border: 1px solid var(--border-color);
-  padding: 20px;
+  color: white;
+  padding: 22px;
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* Specific Card Background Gradients */
+.card-income { background: var(--accent-income-gradient); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25); }
+.card-expense { background: var(--accent-expense-gradient); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25); }
+.card-balance { background: var(--accent-balance-gradient); box-shadow: 0 6px 16px rgba(6, 182, 212, 0.25); }
+.card-health { background: var(--primary-gradient); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.25); }
+
 .metric-label {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
+  letter-spacing: 0.75px;
+  opacity: 0.9;
   margin-bottom: 6px;
 }
 
 .metric-val {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
 
-.income-text { color: var(--accent-income); }
-.expense-text { color: var(--accent-expense); }
-
-/* AI Insights Module */
+/* AI Interactive Insights Banner */
 .ai-coach-card {
-  background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100__);
-  border: 1px solid #c7d2fe;
-  padding: 20px;
+  background: var(--accent-ai-gradient);
+  padding: 24px;
   border-radius: var(--radius-md);
   margin: 24px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+  color: white;
 }
 
 .ai-coach-card h2 {
-  margin: 0;
-  color: var(--primary);
-  font-size: 12px;
+  margin: 0 0 6px 0;
+  color: #f3e8ff;
+  font-size: 11px;
+  font-weight: 900;
 }
 
 #ai {
   font-size: 15px;
-  font-weight: 500;
-  color: #312e81;
+  font-weight: 600;
   line-height: 1.6;
+  color: #ffffff;
 }
 
-/* Ledger & UI Rows */
+/* Ledger UI Custom Elements */
 .tx-list {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(226, 232, 240, 0.8);
   border-radius: var(--radius-md);
   overflow: hidden;
   margin-bottom: 28px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
 }
 
 .tx-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 18px 20px;
+  border-bottom: 1px solid #f1f5f9;
   animation: fadeIn 0.3s ease;
 }
 
@@ -224,11 +236,11 @@ button:active {
 .tx-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .tx-title {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   color: #1e293b;
 }
@@ -239,46 +251,51 @@ button:active {
 }
 
 .tx-amount-badge {
-  font-weight: 700;
-  font-size: 15px;
-  padding: 6px 12px;
-  border-radius: 30px;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  letter-spacing: -0.25px;
 }
 
 .tx-amount-badge.income {
   background: var(--accent-income-bg);
-  color: var(--accent-income);
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .tx-amount-badge.expense {
   background: var(--accent-expense-bg);
-  color: var(--accent-expense);
+  color: #b91c1c;
+  border: 1px solid #fecaca;
 }
 
-/* Utility buttons */
+/* Utility elements */
 .btn-danger {
-  background: #fff;
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  font-weight: 500;
+  background: #ffffff;
+  color: #ef4444;
+  border: 1px solid #fca5a5;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.05);
 }
 
 .btn-danger:hover {
-  background: var(--accent-expense-bg);
-  color: var(--accent-expense);
-  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media(max-width: 560px) {
   body { padding: 12px 8px; }
-  .app { padding: 20px; border-radius: var(--radius-md); }
+  .app { padding: 24px 16px; border-radius: var(--radius-md); }
   .metrics-grid, .form-grid { grid-template-columns: 1fr; gap: 12px; }
-  .input-group { flex-direction: column; }
+  .input-group { flex-direction: column; padding: 14px; }
 }
 </style>
 </head>
@@ -305,28 +322,28 @@ button:active {
 
   <!-- Dashboard Overview Layout -->
   <div class="metrics-grid">
-    <div class="metric-card">
+    <div class="metric-card card-income">
       <div class="metric-label">Total Income</div>
-      <div class="metric-val income-text">₦<span id="income">0</span></div>
+      <div class="metric-val">₦<span id="income">0</span></div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card card-expense">
       <div class="metric-label">Total Spending</div>
-      <div class="metric-val expense-text">₦<span id="spent">0</span></div>
+      <div class="metric-val">₦<span id="spent">0</span></div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card card-balance" id="balance-card">
       <div class="metric-label">Net Balance</div>
       <div class="metric-val"><span id="balance-prefix"></span>₦<span id="balance">0</span></div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card card-health">
       <div class="metric-label">Financial Health</div>
-      <div class="metric-val"><span id="score">0</span><span style="font-size:14px; color:var(--text-muted); font-weight:500;">/100</span></div>
+      <div class="metric-val"><span id="score">0</span><span style="font-size:14px; opacity: 0.8; font-weight:500;">/100</span></div>
     </div>
   </div>
 
   <!-- Transaction Flow Controls -->
-  <h2>Add New Transaction</h2>
+  <h2>Log New Transaction</h2>
   <div class="form-grid">
-    <input id="title" placeholder="Transaction Description (e.g. Groceries)">
+    <input id="title" placeholder="Description (e.g. Shopping)">
     <input id="money" type="number" placeholder="Amount (₦)">
   </div>
   <div class="form-grid">
@@ -386,7 +403,7 @@ function addTransaction() {
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   };
 
-  transactions.unshift(item); // Pushes new transactions to top of the list
+  transactions.unshift(item);
   localStorage.transactions = JSON.stringify(transactions);
   
   titleEl.value = "";
@@ -441,15 +458,18 @@ function render() {
   const balance = incomeTotal - expenseTotal;
   const balanceEl = document.getElementById("balance");
   const prefixEl = document.getElementById("balance-prefix");
+  const balanceCard = document.getElementById("balance-card");
   
   balanceEl.innerHTML = Math.abs(balance).toLocaleString();
   
   if (balance < 0) {
     prefixEl.innerHTML = "-";
-    balanceEl.parentElement.style.color = "var(--accent-expense)";
+    balanceCard.style.background = "var(--accent-expense-gradient)";
+    balanceCard.style.boxShadow = "0 6px 16px rgba(239, 68, 68, 0.25)";
   } else {
     prefixEl.innerHTML = "";
-    balanceEl.parentElement.style.color = "var(--text-main)";
+    balanceCard.style.background = "var(--accent-balance-gradient)";
+    balanceCard.style.boxShadow = "0 6px 16px rgba(6, 182, 212, 0.25)";
   }
 
   let score = 100;
