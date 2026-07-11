@@ -6,13 +6,11 @@
 <title>Smart Spending AI — Personal Finance Dashboard</title>
 <style>
 :root {
-  /* Core Foundation Variables */
   --bg-app: #f4f6f8;
   --bg-surface: #ffffff;
   --text-main: #1e293b;
   --text-muted: #64748b;
   
-  /* Brand Signatures & Color Accents */
   --brand-primary: #4f46e5;
   --brand-primary-hover: #4338ca;
   --color-success: #10b981;
@@ -20,7 +18,6 @@
   --color-danger: #ef4444;
   --color-danger-bg: #fdf2f2;
   --color-info: #06b6d4;
-  --color-info-bg: #ecfeff;
   --color-purple: #8b5cf6;
   --color-purple-bg: #f5f3ff;
   
@@ -81,7 +78,6 @@ h2 {
   margin-top: 2px;
 }
 
-/* Profiles & Input Form Controls */
 .input-panel {
   display: flex;
   gap: 10px;
@@ -132,7 +128,6 @@ button:hover {
   background-color: var(--brand-primary-hover);
 }
 
-/* Balanced Core Dashboard Metric Cards */
 .metrics-display-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -171,7 +166,6 @@ button:hover {
   color: #0f172a;
 }
 
-/* AI Highlight Box */
 .ai-notification-banner {
   background-color: var(--color-purple-bg);
   border: 1px solid #dee1fe;
@@ -197,7 +191,23 @@ button:hover {
   line-height: 1.5;
 }
 
-/* Clean Transaction Ledger Rows */
+.export-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.btn-export {
+  background-color: #ffffff;
+  color: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+}
+
+.btn-export:hover {
+  background-color: var(--color-purple-bg);
+}
+
 .ledger-container {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -253,7 +263,6 @@ button:hover {
   color: var(--color-danger);
 }
 
-/* Subdued Destructive Trigger Options */
 .btn-secondary-danger {
   background-color: transparent;
   color: var(--text-muted);
@@ -275,7 +284,7 @@ button:hover {
 @media(max-width: 520px) {
   body { padding: 16px 8px; }
   .app-container { padding: 20px 16px; }
-  .metrics-display-grid, .form-layout-grid { grid-template-columns: 1fr; gap: 10px; }
+  .metrics-display-grid, .form-layout-grid, .export-panel { grid-template-columns: 1fr; gap: 10px; }
   .input-panel { flex-direction: column; }
 }
 </style>
@@ -289,19 +298,16 @@ button:hover {
     <div id="profile" class="welcome-msg"></div>
   </header>
 
-  <!-- Profile Setup Step -->
   <div id="profile-setup" class="input-panel">
     <input id="name" placeholder="Enter your name to start">
     <button onclick="createUser()">Create Profile</button>
   </div>
 
-  <!-- AI Coach Insights Area -->
   <div class="ai-notification-banner">
     <h2>AI Coach Insights</h2>
     <p id="ai">Welcome! Create your profile or add transactions to see smart budget analysis here.</p>
   </div>
 
-  <!-- Dashboard Overview Layout -->
   <div class="metrics-display-grid">
     <div class="stat-card income-card">
       <div class="stat-label">Total Income</div>
@@ -321,10 +327,15 @@ button:hover {
     </div>
   </div>
 
-  <!-- Transaction Flow Controls -->
+  <h2>Export Financial Reports</h2>
+  <div class="export-panel">
+    <button class="btn-export" onclick="exportCashBook('single')">Single-Column Cash Book</button>
+    <button class="btn-export" onclick="exportCashBook('double')">Double-Column Cash Book</button>
+  </div>
+
   <h2>Log New Transaction</h2>
   <div class="form-layout-grid">
-    <input id="title" placeholder="Description (e.g., Office Lunch)">
+    <input id="title" placeholder="Description (e.g., Office Supplies)">
     <input id="money" type="number" placeholder="Amount (₦)">
   </div>
   <div class="form-layout-grid">
@@ -343,18 +354,16 @@ button:hover {
   </div>
   <button style="width:100%; margin-bottom: 24px;" onclick="addTransaction()">Log Transaction</button>
 
-  <!-- Historical Ledger View -->
   <h2>Transaction Ledger</h2>
   <div id="list" class="ledger-container"></div>
 
-  <!-- App State Destruction Trigger -->
   <button class="btn-secondary-danger" style="width:100%;" onclick="resetApp()">Clear Application Data</button>
 
 </div>
 
 <script>
 let transactions = JSON.parse(localStorage.transactions || "[]");
-let user = localStorage.user || "";
+let user = localStorage.user || "User";
 
 function createUser() {
   const inputVal = document.getElementById("name").value.trim();
@@ -384,7 +393,7 @@ function addTransaction() {
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   };
 
-  transactions.unshift(item); // Newer items land on top naturally
+  transactions.unshift(item);
   localStorage.transactions = JSON.stringify(transactions);
   
   titleEl.value = "";
@@ -392,11 +401,233 @@ function addTransaction() {
   render();
 }
 
+function exportCashBook(type) {
+  if (transactions.length === 0) {
+    alert("No data available to generate bookkeeping cash logs.");
+    return;
+  }
+
+  const ledgerItems = [...transactions].reverse();
+  let totalIn = 0, totalOut = 0;
+  
+  ledgerItems.forEach(t => {
+    if (t.type === 'income') totalIn += t.amount;
+    else totalOut += t.amount;
+  });
+
+  const netBalance = totalIn - totalOut;
+  const absBalance = Math.abs(netBalance);
+  const newWindow = window.open();
+  const todayStr = new Date().toLocaleDateString('en-US', {month: 'short', day:'numeric'});
+  
+  let HTMLReport = `
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>${type === 'single' ? 'Single' : 'Double'} Column Cash Book - ${user}</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 30px; color: #333; line-height: 1.4; }
+      .header-area { margin-bottom: 24px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+      h2 { margin: 4px 0; font-size: 20px; text-transform: uppercase; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+      th, td { border: 1px solid #666; padding: 10px 12px; text-align: left; }
+      th { background-color: #f4f4f4; text-transform: uppercase; font-weight: 700; }
+      .num { text-align: right; font-variant-numeric: tabular-nums; }
+      .total-row { font-weight: bold; background-color: #fafafa; }
+      .double-border { border-bottom: 4px double #333 !important; }
+      .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .side-title { background: #333; color: #fff; text-align: center; padding: 6px; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+      @media print { button { display: none; } body { padding: 0; } }
+      .print-btn { background: #4f46e5; color: white; border: 0; padding: 10px 18px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body>
+    <button class="print-btn" onclick="window.print()">Print Ledger Report</button>
+    <div class="header-area">
+      <h2>${user.toUpperCase()}</h2>
+      <div>Financial Ledger Statement — ${type === 'single' ? 'Single-Column' : 'Double-Column T-Account (Debit/Credit)'} Cash Book</div>
+      <small>Generated on: ${new Date().toLocaleDateString()}</small>
+    </div>
+  `;
+
+  if (type === 'single') {
+    HTMLReport += `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Particulars / Description</th>
+          <th>Category</th>
+          <th class="num">Inflow (₦)</th>
+          <th class="num">Outflow (₦)</th>
+        </tr>
+      </thead>
+      <tbody>
+    `;
+    
+    ledgerItems.forEach(t => {
+      HTMLReport += `
+        <tr>
+          <td>${t.date}</td>
+          <td>${t.title}</td>
+          <td>${t.category}</td>
+          <td class="num">${t.type === 'income' ? '₦' + t.amount.toLocaleString() : '-'}</td>
+          <td class="num">${t.type === 'expense' ? '₦' + t.amount.toLocaleString() : '-'}</td>
+        </tr>
+      `;
+    });
+
+    const displayTotal = Math.max(totalIn, totalOut);
+
+    HTMLReport += `
+        <tr class="total-row">
+          <td colspan="3">Sub-Total Flow</td>
+          <td class="num">₦${totalIn.toLocaleString()}</td>
+          <td class="num">₦${totalOut.toLocaleString()}</td>
+        </tr>
+        <tr>
+          <td>${todayStr}</td>
+          <td style="font-style: italic;">Balance c/d (Carried Down)</td>
+          <td>-</td>
+          <td class="num">${netBalance < 0 ? '₦' + absBalance.toLocaleString() : '-'}</td>
+          <td class="num">${netBalance >= 0 ? '₦' + absBalance.toLocaleString() : '-'}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="3">Total Matching Base</td>
+          <td class="num double-border">₦${displayTotal.toLocaleString()}</td>
+          <td class="num double-border">₦${displayTotal.toLocaleString()}</td>
+        </tr>
+        <tr style="font-weight: bold;">
+          <td>${todayStr}</td>
+          <td style="font-style: italic;">Balance b/d (Brought Down)</td>
+          <td>-</td>
+          <td class="num" style="${netBalance >= 0 ? 'color: var(--color-success);' : ''}">${netBalance >= 0 ? '₦' + absBalance.toLocaleString() : '-'}</td>
+          <td class="num" style="${netBalance < 0 ? 'color: var(--color-danger);' : ''}">${netBalance < 0 ? '₦' + absBalance.toLocaleString() : '-'}</td>
+        </tr>
+      </tbody>
+    </table>`;
+
+  } else {
+    // Double Column Ledger Logic
+    const debitItems = ledgerItems.filter(t => t.type === 'income');
+    const creditItems = ledgerItems.filter(t => t.type === 'expense');
+
+    // Create balanced print tables matching standard ledger structures
+    let leftSideRows = [...debitItems];
+    let rightSideRows = [...creditItems];
+
+    if (netBalance >= 0) {
+      // Net cash surplus goes on Credit side to balance the book c/d
+      rightSideRows.push({ date: todayStr, title: "Balance c/d", category: "Balancing Row", amount: absBalance, isBalancing: true });
+    } else {
+      // Net cash deficit goes on Debit side to balance the book c/d
+      leftSideRows.push({ date: todayStr, title: "Balance c/d", category: "Balancing Row", amount: absBalance, isBalancing: true });
+    }
+
+    const maxRows = Math.max(leftSideRows.length, rightSideRows.length);
+    const accountingGrandTotal = Math.max(totalIn, totalOut);
+
+    HTMLReport += `
+    <div class="split-layout">
+      <!-- DEBIT SIDE (INFLOWS) -->
+      <div>
+        <div class="side-title">DEBIT (RECEIPTS / INFLOW)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Particulars</th>
+              <th class="num">Amount (₦)</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    for (let i = 0; i < maxRows; i++) {
+      if (leftSideRows[i]) {
+        const style = leftSideRows[i].isBalancing ? "font-style: italic; color: #666;" : "";
+        HTMLReport += `
+          <tr style="${style}">
+            <td>${leftSideRows[i].date}</td>
+            <td>${leftSideRows[i].title} ${leftSideRows[i].isBalancing ? '' : `<small style="color:#666;">(${leftSideRows[i].category})</small>`}</td>
+            <td class="num">₦${leftSideRows[i].amount.toLocaleString()}</td>
+          </tr>`;
+      } else {
+        HTMLReport += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
+      }
+    }
+
+    HTMLReport += `
+          <tr class="total-row">
+            <td colspan="2">Total Ledger Base</td>
+            <td class="num double-border">₦${accountingGrandTotal.toLocaleString()}</td>
+          </tr>
+          ${netBalance >= 0 ? `
+          <tr style="font-weight: bold;">
+            <td>${todayStr}</td>
+            <td style="font-style: italic;">Balance b/d (Opening Base)</td>
+            <td class="num" style="color: #10b981;">₦${absBalance.toLocaleString()}</td>
+          </tr>` : '<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CREDIT SIDE (OUTFLOWS) -->
+      <div>
+        <div class="side-title">CREDIT (PAYMENTS / OUTFLOW)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Particulars</th>
+              <th class="num">Amount (₦)</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    for (let i = 0; i < maxRows; i++) {
+      if (rightSideRows[i]) {
+        const style = rightSideRows[i].isBalancing ? "font-style: italic; color: #666;" : "";
+        HTMLReport += `
+          <tr style="${style}">
+            <td>${rightSideRows[i].date}</td>
+            <td>${rightSideRows[i].title} ${rightSideRows[i].isBalancing ? '' : `<small style="color:#666;">(${rightSideRows[i].category})</small>`}</td>
+            <td class="num">₦${rightSideRows[i].amount.toLocaleString()}</td>
+          </tr>`;
+      } else {
+        HTMLReport += `<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>`;
+      }
+    }
+
+    HTMLReport += `
+          <tr class="total-row">
+            <td colspan="2">Total Ledger Base</td>
+            <td class="num double-border">₦${accountingGrandTotal.toLocaleString()}</td>
+          </tr>
+          ${netBalance < 0 ? `
+          <tr style="font-weight: bold;">
+            <td>${todayStr}</td>
+            <td style="font-style: italic;">Balance b/d (Overdraft Base)</td>
+            <td class="num" style="color: #ef4444;">₦${absBalance.toLocaleString()}</td>
+          </tr>` : '<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  }
+
+  HTMLReport += `</body></html>`;
+  newWindow.document.write(HTMLReport);
+  newWindow.document.close();
+}
+
 function render() {
   const profileDiv = document.getElementById("profile");
   const setupDiv = document.getElementById("profile-setup");
   
-  if(user) {
+  if(localStorage.user) {
+    user = localStorage.user;
     profileDiv.innerHTML = "👋 Welcome back, <strong>" + user + "</strong>";
     setupDiv.style.display = "none";
   } else {
@@ -460,7 +691,7 @@ function render() {
   document.getElementById("score").innerHTML = score;
 
   const aiEl = document.getElementById("ai");
-  if (!user && transactions.length === 0) {
+  if (!localStorage.user && transactions.length === 0) {
     aiEl.innerHTML = "Welcome! Create your profile or add transactions to see smart budget analysis here.";
   } else if (score >= 85) {
     aiEl.innerHTML = "💡 <strong>Excellent!</strong> Your money habits are exceptional. You are living well below your means. Keep saving.";
@@ -475,7 +706,7 @@ function resetApp() {
   if(confirm("Are you sure you want to delete all local user details and transactions?")) {
     localStorage.clear();
     transactions = [];
-    user = "";
+    user = "User";
     render();
   }
 }
