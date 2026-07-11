@@ -3,305 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Spending AI — Premium Personal Finance Dashboard</title>
+<title>Smart Spending AI — Personal Finance Dashboard</title>
 <style>
 :root {
-  --bg-main: #f0f4f8;
-  --bg-card: #ffffff;
-  --text-main: #0f172a;
+  /* Core Foundation Variables */
+  --bg-app: #f4f6f8;
+  --bg-surface: #ffffff;
+  --text-main: #1e293b;
   --text-muted: #64748b;
   
-  /* High-Saturation Core Brand Palette */
-  --primary: #4f46e5;
-  --primary-hover: #3730a3;
-  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  /* Brand Signatures & Color Accents */
+  --brand-primary: #4f46e5;
+  --brand-primary-hover: #4338ca;
+  --color-success: #10b981;
+  --color-success-bg: #e6fdf5;
+  --color-danger: #ef4444;
+  --color-danger-bg: #fdf2f2;
+  --color-info: #06b6d4;
+  --color-info-bg: #ecfeff;
+  --color-purple: #8b5cf6;
+  --color-purple-bg: #f5f3ff;
   
-  --accent-income: #059669;
-  --accent-income-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  --accent-income-bg: #ecfdf5;
-  
-  --accent-expense: #dc2626;
-  --accent-expense-gradient: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
-  --accent-expense-bg: #fef2f2;
-  
-  --accent-balance-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-  --accent-ai-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
-  
-  --border-color: #cbd5e1;
-  --radius-lg: 24px;
-  --radius-md: 16px;
-  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
+  --border-subtle: #e2e8f0;
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --shadow-flat: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-raised: 0 10px 25px -5px rgba(30, 41, 59, 0.05), 0 8px 10px -6px rgba(30, 41, 59, 0.05);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, sans-serif;
 }
 
 body {
-  background: radial-gradient(circle at top right, #e0e7ff 0%, var(--bg-main) 60%);
+  background-color: var(--bg-app);
   color: var(--text-main);
   padding: 40px 16px;
   line-height: 1.5;
-  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
-.app {
-  max-width: 660px;
+.app-container {
+  max-width: 620px;
   margin: 0 auto;
-  background: var(--bg-card);
-  padding: 36px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  background-color: var(--bg-surface);
+  padding: 32px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
 }
 
 header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+h2 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin: 32px 0 14px 0;
+}
+
+.welcome-msg {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Profiles & Input Form Controls */
+.input-panel {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-subtle);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: all 0.15s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+button {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+/* Balanced Core Dashboard Metric Cards */
+.metrics-display-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  padding: 18px;
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-flat);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-h1 {
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.75px;
-  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.stat-card.income-card { border-left: 4px solid var(--color-success); }
+.stat-card.expense-card { border-left: 4px solid var(--color-danger); }
+.stat-card.balance-card { border-left: 4px solid var(--color-info); }
+.stat-card.health-card { border-left: 4px solid var(--brand-primary); }
 
-h2 {
-  font-size: 14px;
-  font-weight: 800;
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #475569;
-  margin: 36px 0 16px 0;
-}
-
-.welcome-msg {
-  font-size: 15px;
+  letter-spacing: 0.5px;
   color: var(--text-muted);
 }
 
-/* Forms & Rich Inputs */
-.input-group {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  padding: 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-}
-
-input, select {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  font-size: 15px;
-  background: #ffffff;
-  color: var(--text-main);
-  transition: all 0.2s ease;
-  box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.02);
-}
-
-input:focus, select:focus {
-  outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-button {
-  background: var(--primary-gradient);
-  color: white;
-  border: 0;
-  padding: 14px 20px;
-  border-radius: var(--radius-md);
-  font-size: 15px;
+.stat-amount {
+  font-size: 22px;
   font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-}
-
-button:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
-}
-
-/* High-Impact Vibrant Dashboard Summary Cards */
-.metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 24px 0;
-}
-
-.metric-card {
-  color: white;
-  padding: 22px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* Specific Card Background Gradients */
-.card-income { background: var(--accent-income-gradient); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25); }
-.card-expense { background: var(--accent-expense-gradient); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25); }
-.card-balance { background: var(--accent-balance-gradient); box-shadow: 0 6px 16px rgba(6, 182, 212, 0.25); }
-.card-health { background: var(--primary-gradient); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.25); }
-
-.metric-label {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.75px;
-  opacity: 0.9;
-  margin-bottom: 6px;
-}
-
-.metric-val {
-  font-size: 26px;
-  font-weight: 800;
   letter-spacing: -0.5px;
+  color: #0f172a;
 }
 
-/* AI Interactive Insights Banner */
-.ai-coach-card {
-  background: var(--accent-ai-gradient);
-  padding: 24px;
-  border-radius: var(--radius-md);
-  margin: 24px 0;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
-  color: white;
+/* AI Highlight Box */
+.ai-notification-banner {
+  background-color: var(--color-purple-bg);
+  border: 1px solid #dee1fe;
+  padding: 18px;
+  border-radius: var(--radius-input);
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.ai-coach-card h2 {
-  margin: 0 0 6px 0;
-  color: #f3e8ff;
+.ai-notification-banner h2 {
+  margin: 0;
+  color: var(--color-purple);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 #ai {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4c1d95;
+  line-height: 1.5;
 }
 
-/* Ledger UI Custom Elements */
-.tx-list {
-  background: var(--bg-card);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: var(--radius-md);
+/* Clean Transaction Ledger Rows */
+.ledger-container {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
   overflow: hidden;
-  margin-bottom: 28px;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+  margin-bottom: 24px;
 }
 
-.tx-item {
+.ledger-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 20px;
-  border-bottom: 1px solid #f1f5f9;
-  animation: fadeIn 0.3s ease;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  animation: slideUpIn 0.2s ease-out;
 }
 
-.tx-item:last-child {
+.ledger-row:last-child {
   border-bottom: none;
 }
 
-.tx-meta {
+.ledger-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
 }
 
-.tx-title {
-  font-weight: 700;
-  font-size: 15px;
+.ledger-title {
+  font-weight: 600;
+  font-size: 14px;
   color: #1e293b;
 }
 
-.tx-subtext {
-  font-size: 13px;
+.ledger-timestamp {
+  font-size: 12px;
   color: var(--text-muted);
+  margin-top: 1px;
 }
 
-.tx-amount-badge {
-  font-weight: 800;
-  font-size: 14px;
-  padding: 6px 14px;
-  border-radius: 50px;
-  letter-spacing: -0.25px;
+.ledger-badge {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 20px;
 }
 
-.tx-amount-badge.income {
-  background: var(--accent-income-bg);
-  color: #047857;
-  border: 1px solid #a7f3d0;
+.ledger-badge.income {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
 }
 
-.tx-amount-badge.expense {
-  background: var(--accent-expense-bg);
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+.ledger-badge.expense {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
-/* Utility elements */
-.btn-danger {
-  background: #ffffff;
-  color: #ef4444;
-  border: 1px solid #fca5a5;
-  font-weight: 600;
-  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.05);
+/* Subdued Destructive Trigger Options */
+.btn-secondary-danger {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
 }
 
-.btn-danger:hover {
-  background: #fef2f2;
-  color: #b91c1c;
-  border-color: #ef4444;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+.btn-secondary-danger:hover {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: #fecaca;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
+@keyframes slideUpIn {
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media(max-width: 560px) {
-  body { padding: 12px 8px; }
-  .app { padding: 24px 16px; border-radius: var(--radius-md); }
-  .metrics-grid, .form-grid { grid-template-columns: 1fr; gap: 12px; }
-  .input-group { flex-direction: column; padding: 14px; }
+@media(max-width: 520px) {
+  body { padding: 16px 8px; }
+  .app-container { padding: 20px 16px; }
+  .metrics-display-grid, .form-layout-grid { grid-template-columns: 1fr; gap: 10px; }
+  .input-panel { flex-direction: column; }
 }
 </style>
 </head>
 <body>
 
-<div class="app">
+<div class="app-container">
 
   <header>
     <h1>Smart Spending AI</h1>
@@ -309,44 +290,44 @@ button:hover {
   </header>
 
   <!-- Profile Setup Step -->
-  <div id="profile-setup" class="input-group">
+  <div id="profile-setup" class="input-panel">
     <input id="name" placeholder="Enter your name to start">
     <button onclick="createUser()">Create Profile</button>
   </div>
 
   <!-- AI Coach Insights Area -->
-  <div class="ai-coach-card">
+  <div class="ai-notification-banner">
     <h2>AI Coach Insights</h2>
     <p id="ai">Welcome! Create your profile or add transactions to see smart budget analysis here.</p>
   </div>
 
   <!-- Dashboard Overview Layout -->
-  <div class="metrics-grid">
-    <div class="metric-card card-income">
-      <div class="metric-label">Total Income</div>
-      <div class="metric-val">₦<span id="income">0</span></div>
+  <div class="metrics-display-grid">
+    <div class="stat-card income-card">
+      <div class="stat-label">Total Income</div>
+      <div class="stat-amount" style="color: var(--color-success)">₦<span id="income">0</span></div>
     </div>
-    <div class="metric-card card-expense">
-      <div class="metric-label">Total Spending</div>
-      <div class="metric-val">₦<span id="spent">0</span></div>
+    <div class="stat-card expense-card">
+      <div class="stat-label">Total Spending</div>
+      <div class="stat-amount" style="color: var(--color-danger)">₦<span id="spent">0</span></div>
     </div>
-    <div class="metric-card card-balance" id="balance-card">
-      <div class="metric-label">Net Balance</div>
-      <div class="metric-val"><span id="balance-prefix"></span>₦<span id="balance">0</span></div>
+    <div class="stat-card balance-card">
+      <div class="stat-label">Net Balance</div>
+      <div class="stat-amount"><span id="balance-prefix"></span>₦<span id="balance">0</span></div>
     </div>
-    <div class="metric-card card-health">
-      <div class="metric-label">Financial Health</div>
-      <div class="metric-val"><span id="score">0</span><span style="font-size:14px; opacity: 0.8; font-weight:500;">/100</span></div>
+    <div class="stat-card health-card">
+      <div class="stat-label">Financial Health</div>
+      <div class="stat-amount"><span id="score">0</span><span style="font-size:13px; color:var(--text-muted); font-weight:400;">/100</span></div>
     </div>
   </div>
 
   <!-- Transaction Flow Controls -->
   <h2>Log New Transaction</h2>
-  <div class="form-grid">
-    <input id="title" placeholder="Description (e.g. Shopping)">
+  <div class="form-layout-grid">
+    <input id="title" placeholder="Description (e.g., Office Lunch)">
     <input id="money" type="number" placeholder="Amount (₦)">
   </div>
-  <div class="form-grid">
+  <div class="form-layout-grid">
     <select id="type">
       <option value="expense">Expense</option>
       <option value="income">Income</option>
@@ -364,10 +345,10 @@ button:hover {
 
   <!-- Historical Ledger View -->
   <h2>Transaction Ledger</h2>
-  <div id="list" class="tx-list"></div>
+  <div id="list" class="ledger-container"></div>
 
   <!-- App State Destruction Trigger -->
-  <button class="btn-danger" style="width:100%;" onclick="resetApp()">Clear Application Data</button>
+  <button class="btn-secondary-danger" style="width:100%;" onclick="resetApp()">Clear Application Data</button>
 
 </div>
 
@@ -391,7 +372,7 @@ function addTransaction() {
   const categoryEl = document.getElementById("category");
 
   if (!titleEl.value || !moneyEl.value || Number(moneyEl.value) <= 0) {
-    alert("Please enter a valid description and positive amount.");
+    alert("Please enter a valid description and a positive amount.");
     return;
   }
 
@@ -403,7 +384,7 @@ function addTransaction() {
     date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   };
 
-  transactions.unshift(item);
+  transactions.unshift(item); // Newer items land on top naturally
   localStorage.transactions = JSON.stringify(transactions);
   
   titleEl.value = "";
@@ -429,7 +410,7 @@ function render() {
   listEl.innerHTML = "";
 
   if(transactions.length === 0) {
-    listEl.innerHTML = `<div class="tx-item" style="color:var(--text-muted); justify-content:center; font-size:14px; padding: 32px 0;">No transactions logged yet.</div>`;
+    listEl.innerHTML = `<div class="ledger-row" style="color:var(--text-muted); justify-content:center; font-size:14px; padding: 24px 0;">No transactions logged yet.</div>`;
   }
 
   transactions.forEach(t => {
@@ -443,12 +424,12 @@ function render() {
     const prefix = t.type === "income" ? "+" : "-";
 
     listEl.innerHTML += `
-      <div class="tx-item">
-        <div class="tx-meta">
-          <span class="tx-title">${t.title}</span>
-          <span class="tx-subtext">${t.category} • ${t.date}</span>
+      <div class="ledger-row">
+        <div class="ledger-info">
+          <span class="ledger-title">${t.title}</span>
+          <span class="ledger-timestamp">${t.category} • ${t.date}</span>
         </div>
-        <span class="tx-amount-badge ${badgeClass}">${prefix} ₦${t.amount.toLocaleString()}</span>
+        <span class="ledger-badge ${badgeClass}">${prefix} ₦${t.amount.toLocaleString()}</span>
       </div>`;
   });
 
@@ -458,18 +439,15 @@ function render() {
   const balance = incomeTotal - expenseTotal;
   const balanceEl = document.getElementById("balance");
   const prefixEl = document.getElementById("balance-prefix");
-  const balanceCard = document.getElementById("balance-card");
   
   balanceEl.innerHTML = Math.abs(balance).toLocaleString();
   
   if (balance < 0) {
     prefixEl.innerHTML = "-";
-    balanceCard.style.background = "var(--accent-expense-gradient)";
-    balanceCard.style.boxShadow = "0 6px 16px rgba(239, 68, 68, 0.25)";
+    balanceEl.parentElement.style.color = "var(--color-danger)";
   } else {
     prefixEl.innerHTML = "";
-    balanceCard.style.background = "var(--accent-balance-gradient)";
-    balanceCard.style.boxShadow = "0 6px 16px rgba(6, 182, 212, 0.25)";
+    balanceEl.parentElement.style.color = "var(--text-main)";
   }
 
   let score = 100;
@@ -485,7 +463,7 @@ function render() {
   if (!user && transactions.length === 0) {
     aiEl.innerHTML = "Welcome! Create your profile or add transactions to see smart budget analysis here.";
   } else if (score >= 85) {
-    aiEl.innerHTML = "💡 <strong>Excellent!</strong> Your money habits are exceptional. You're holding on to a strong chunk of your capital. Keep driving that savings rate up.";
+    aiEl.innerHTML = "💡 <strong>Excellent!</strong> Your money habits are exceptional. You are living well below your means. Keep saving.";
   } else if (score >= 50) {
     aiEl.innerHTML = "💡 <strong>Healthy baseline.</strong> You're doing okay, but non-essential burn is cutting into your potential. See if you can clamp down on discretionary shopping.";
   } else {
